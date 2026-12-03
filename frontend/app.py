@@ -136,7 +136,17 @@ if st.button("Submit", type="primary"):
                     st.subheader("Relevant Chunks")
                     for i, chunk in enumerate(result["relevant_chunks"], start=1):
                         with st.expander(f"Chunk {i}"):
-                            st.write(chunk)
+
+                    content, _, metadata = chunk.partition(
+                        "\n\nMetadata:\n"
+                    )
+
+                    content = content.removeprefix("Content:").strip()
+
+                    st.write("Content:")
+                    st.markdown(content.replace("$", r"\$"))
+
+                    st.caption(f"Metadata: {metadata}")
 
             else:
                 st.error(
