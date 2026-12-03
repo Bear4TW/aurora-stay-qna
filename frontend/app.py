@@ -137,16 +137,16 @@ if st.button("Submit", type="primary"):
                     for i, chunk in enumerate(result["relevant_chunks"], start=1):
                         with st.expander(f"Chunk {i}"):
 
-                    content, _, metadata = chunk.partition(
-                        "\n\nMetadata:\n"
-                    )
+                            content, _, metadata = chunk.partition(
+                                "\n\nMetadata:\n"
+                            )
 
-                    content = content.removeprefix("Content:").strip()
+                            content = content.removeprefix("Content:").strip()
 
-                    st.write("Content:")
-                    st.markdown(content.replace("$", r"\$"))
+                            st.write("Content:")
+                            st.markdown(content.replace("$", r"\$"))
 
-                    st.caption(f"Metadata: {metadata}")
+                            st.caption(f"Metadata: {metadata}")
 
             else:
                 st.error(
